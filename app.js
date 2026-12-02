@@ -82,6 +82,11 @@ const L = () => LAYOUTS[layout];
 const fingerOf = key => FINGER_OF[key] ?? 'rpinky';
 const hasKey = key => L().rows.some(row => row.includes(key));
 
+// Números y símbolos: en el modo código no se asume ningún dedo para ellos
+const MODIFIERS = ['space', 'shift-l', 'shift-r', 'altgr'];
+const isSymbolKey = key => !MODIFIERS.includes(key) && !/^[a-zñç]$/.test(key);
+const symbolsNeutral = () => mode === 'cpp';
+
 const els = {
     quote: document.getElementById('quote-display'),
     input: document.getElementById('hidden-input'),
@@ -124,6 +129,7 @@ function buildKeyboard(container = els.keyboard) {
             const label = LABELS[id] ?? id;
             const keyEl = document.createElement('div');
             keyEl.className = `key f-${fingerOf(id)}`;
+            if (isSymbolKey(id)) keyEl.classList.add('symbol');
             if (id === 'space') keyEl.classList.add('space');
             if (id === 'altgr') keyEl.classList.add('altgr');
             if (id.startsWith('shift')) keyEl.classList.add('shift');
@@ -240,7 +246,10 @@ function lightUp(board, keys, fingers = fingersFor(keys)) {
 }
 
 function highlight(char) {
-    lightUp(els.board, char ? keysFor(char) : []);
+    const keys = char ? keysFor(char) : [];
+    // En código, las teclas de símbolos se iluminan sin indicar dedo
+    const fingerKeys = symbolsNeutral() ? keys.filter(k => !isSymbolKey(k)) : keys;
+    lightUp(els.board, keys, fingersFor(fingerKeys));
 }
 
 /* ---------- Partida ---------- */
@@ -311,9 +320,9 @@ function moveCursor() {
 function setMode(name) {
     mode = name;
     localStorage.setItem('typo-mode', name);
-    document.querySelectorAll('.mode-switch button').forEach(b =>
-        b.classList.toggle('selected', b.dataset.mode === name));
+    modeButton.textContent = `Texto: ${MODES[name]}`;
     els.quote.classList.toggle('code', name === 'cpp');
+    els.board.classList.toggle('code-mode', symbolsNeutral());
     deck = [];
     start();
 }
@@ -572,15 +581,12 @@ els.restart.addEventListener('click', start);
 document.querySelectorAll('.layout-switch button').forEach(btn =>
     btn.addEventListener('click', () => setLayout(btn.dataset.layout)));
 
-const modeSwitch = document.querySelector('.mode-switch');
-modeSwitch.replaceChildren(...Object.entries(MODES).map(([id, label]) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.dataset.mode = id;
-    btn.textContent = label;
-    btn.addEventListener('click', () => setMode(id));
-    return btn;
-}));
+// Un solo botón que recorre los modos en orden
+const modeButton = document.getElementById('mode-button');
+modeButton.addEventListener('click', () => {
+    const ids = Object.keys(MODES);
+    setMode(ids[(ids.indexOf(mode) + 1) % ids.length]);
+});
 
 els.toggle.addEventListener('click', () => {
     const dark = document.body.classList.toggle('dark-mode');

@@ -194,16 +194,11 @@ button {
 }
 
 .layout-switch span { margin-right: 8px; opacity: 0.8; }
-.layout-switch button,
-.mode-switch button { border-radius: 0; }
-.layout-switch button:first-of-type,
-.mode-switch button:first-of-type { border-radius: 4px 0 0 4px; }
-.layout-switch button:not(:first-of-type),
-.mode-switch button:not(:first-of-type) { border-left: none; }
-.layout-switch button:last-of-type,
-.mode-switch button:last-of-type { border-radius: 0 4px 4px 0; }
-.layout-switch button.selected,
-.mode-switch button.selected {
+.layout-switch button { border-radius: 0; }
+.layout-switch button:first-of-type { border-radius: 4px 0 0 4px; }
+.layout-switch button:not(:first-of-type) { border-left: none; }
+.layout-switch button:last-of-type { border-radius: 0 4px 4px 0; }
+.layout-switch button.selected {
 	background: var(--highlight-color);
 	color: #000;
 	font-weight: bold;
@@ -305,14 +300,21 @@ button {
 }
 
 /* ---------- Tipo de texto ---------- */
-.mode-switch {
-	display: flex;
-	justify-content: center;
-	flex-wrap: wrap;
-	margin-bottom: 28px;
-}
-
 #quote-display.code {
 	font-size: 1.4rem;
 	white-space: pre-wrap;
+}
+
+/* Modo código: números y símbolos sin color de dedo; al iluminarse son
+   negros en modo claro y blancos en modo oscuro (--text-color) */
+.board.code-mode .key.symbol {
+	--c: var(--text-color);
+	background: var(--key-bg);
+	border-color: var(--key-border);
+}
+
+.board.code-mode .key.symbol.active {
+	background: var(--c);
+	border-color: var(--c);
+	color: var(--bg-color);
 }
