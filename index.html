@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typo - Práctica de Escritura</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="layout-switch" role="group" aria-label="Distribución del teclado">
+            <span>Teclado:</span>
+            <button type="button" data-layout="us">US</button>
+            <button type="button" data-layout="es">Español</button>
+        </div>
+        <button id="open-errors" type="button">Errores</button>
+        <button id="open-theory" type="button">Teoría</button>
+        <button id="toggle-mode" type="button">Modo oscuro</button>
+    </div>
+
+    <main id="app">
+        <div class="mode-switch" role="group" aria-label="Tipo de texto"></div>
+
+        <div id="stats">
+            <span>WPM: <strong id="wpm">0</strong></span>
+            <span>Precisión: <strong id="accuracy">100%</strong></span>
+            <span>Tiempo: <strong id="time">0s</strong></span>
+        </div>
+
+        <div id="quote-display" aria-live="polite"></div>
+
+        <div class="board" aria-hidden="true">
+            <div id="hand-left" class="hand"></div>
+            <div id="keyboard"></div>
+            <div id="hand-right" class="hand"></div>
+        </div>
+
+        <div class="controls">
+            <button id="restart" type="button">Nueva frase</button>
+        </div>
+
+        <input type="text" id="hidden-input" autocomplete="off" autocapitalize="off"
+               autocorrect="off" spellcheck="false" aria-label="Campo de escritura">
+    </main>
+    <div id="theory" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="theory-title">
+        <div class="modal-panel">
+            <button id="close-theory" class="modal-close" type="button" aria-label="Cerrar">✕</button>
+            <h1 id="theory-title">Posición de los dedos</h1>
+
+            <div class="board big">
+                <div id="theory-hand-left" class="hand"></div>
+                <div id="theory-keyboard" class="keyboard"></div>
+                <div id="theory-hand-right" class="hand"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="errors" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="errors-title">
+        <div class="modal-panel errors-panel">
+            <button id="close-errors" class="modal-close" type="button" aria-label="Cerrar">✕</button>
+            <h1 id="errors-title">Combinaciones con más errores</h1>
+
+            <p id="errors-empty" class="errors-empty">Todavía no hay errores registrados.</p>
+
+            <table id="errors-table" class="errors-table">
+                <thead>
+                    <tr>
+                        <th>Combinación</th>
+                        <th>Fallos</th>
+                        <th>Veces</th>
+                        <th>% con fallo</th>
+                        <th>Pulsaste</th>
+                    </tr>
+                </thead>
+                <tbody id="errors-body"></tbody>
+            </table>
+
+            <button id="clear-errors" type="button" class="clear-errors">Borrar historial</button>
+        </div>
+    </div>
+
+    <script src="textos/es.js"></script>
+    <script src="textos/en.js"></script>
+    <script src="textos/es-complejo.js"></script>
+    <script src="textos/en-complex.js"></script>
+    <script src="textos/cpp.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
